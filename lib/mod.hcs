@@ -1,9 +1,9 @@
-get <crates:cranelift-codegen::0.130>
-get <crates:cranelift-frontend::0.130>
-get <crates:cranelift-module::0.130>
-get <crates:cranelift-jit::0.130>
-get <crates:cranelift-native::0.130>
-get <crates:cranelift-reader::0.130>
+get <crates:cranelift-codegen::0.139.1>
+get <crates:cranelift-frontend::0.139.1>
+get <crates:cranelift-module::0.139.1>
+get <crates:cranelift-jit::0.139.1>
+get <crates:cranelift-native::0.139.1>
+get <crates:cranelift-reader::0.139.1>
 
 !! ---------------------------------------------------------------
 !! Modul JIT
@@ -663,7 +663,7 @@ fun cl_finish(jit: Int, f: Int) -> Str [
                                 return Err(format!("blok {} utworzony, ale nigdy nie aktywowany (cl_switch)", missing));
                             }
                             b.seal_all_blocks();
-                            b.finalize();
+                            b.finalize(m.target_config());
                         }
                         let clif_text = format!("{}", ctx.func);
                         m.define_function(func_id, &mut ctx).map_err(mod_err)?;
