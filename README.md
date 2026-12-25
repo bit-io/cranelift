@@ -42,10 +42,9 @@ Pełny przykład: `examples/jit` (jego `cmd/cranelift.hcs` to kopia `lib/mod.hcs
 ## Wersje i wymagania
 
 Zależności: `cranelift-{codegen,frontend,module,jit,native,reader}` w wersji
-**0.130**. Kod Rust z bloków `native` został skompilowany i przetestowany z
-tą wersją (Rust 1.91). Nowsze wydania Cranelift (np. 0.136) wymagają
-Rusta 1.96+ i nie były sprawdzane - zmiana wersji w liniach `get <crates:...>`
-na własne ryzyko.
+**0.139.1** (wymaga Rusta 1.98 lub nowszego; sprawdzone na Rust 1.99.1).
+Od 0.139 `FunctionBuilder::finalize` przyjmuje konfigurację celu
+(`b.finalize(m.target_config())`).
 
 ## Status
 
